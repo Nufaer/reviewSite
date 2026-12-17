@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>BD Smartphone Review Demo</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/htmx.org@2.0.4"></script>
+</head>
+<body class="bg-slate-50 text-slate-900">
+  <main class="mx-auto max-w-3xl px-4 py-6">
+    <h1 class="text-xl font-bold">Smartphone Value & Comparison Demo (BD)</h1>
+    <p class="mt-1 text-sm text-slate-600">
+      Mobile-first HTMX + Tailwind slice backed by shared Python scoring logic.
+    </p>
+
+    <div class="mt-4">
+      <input
+        type="search"
+        name="q"
+        value="{{ query }}"
+        placeholder="Filter by model or verdict (e.g. Good value, Not enough data)..."
+        hx-get="/"
+        hx-trigger="keyup changed delay:200ms, search"
+        hx-target="#results"
+        class="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm focus:border-slate-500 focus:outline-none"
+      />
+    </div>
+
+    <div id="results" class="mt-4 space-y-3">
+      {% for i in items %}
+        <div class="rounded-lg border border-slate-200 bg-white p-4 shadow-sm">
+          <div class="flex items-center justify-between gap-2">
+            <h2 class="font-semibold text-slate-900">{{ i.name }}</h2>
+            <span class="rounded bg-emerald-100 px-2 py-0.5 text-xs font-medium text-emerald-800">{{ i.verdict }}</span>
+          </div>
+          <p class="mt-1 text-sm text-slate-700">
+            Price: <strong>৳{{ i.price_bdt }}</strong> · Weighted Score: <strong>{{ i.weighted_score }}</strong> ({{ i.review_count }} reviews)
+          </p>
+          <p class="mt-1 text-xs text-slate-600">{{ i.reason }}</p>
+          {% if i.is_sponsored %}
+            <p class="mt-1 text-xs text-amber-700">Sponsored listing (does not affect score or verdict)</p>
+          {% endif %}
+        </div>
+      {% endfor %}
+    </div>
+  </main>
+</body>
+</html>

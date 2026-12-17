@@ -16,7 +16,10 @@ Including another URLconf
 """
 from django.contrib import admin
 from django.urls import path
+from catalog.views import smartphone_demo_view, api_smartphone_comparison
 
 urlpatterns = [
-    path('admin/', admin.site.urls),
+    path("admin/", admin.site.urls),
+    path("", smartphone_demo_view, name="smartphone-demo"),
+    path("api/v1/compare/smartphones/", api_smartphone_comparison, name="api-smartphone-compare"),
 ]
